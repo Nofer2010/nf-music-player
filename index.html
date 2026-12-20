@@ -13,8 +13,8 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Fonts: Inter & Caveat -->
-    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Google Fonts: Inter, Caveat & Font Tambahan -->
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
             theme: {
@@ -29,7 +29,7 @@
     </script>
     <style>
         body {
-            font-family: 'Inter', sans-serif;
+            font-family: var(--font-main, 'Inter', sans-serif);
             background-color: var(--bg-main, #0b0614);
             color: #f3f4f6;
             user-select: none;
@@ -37,7 +37,7 @@
             transition: background-color 0.3s ease;
         }
         .cursive-title {
-            font-family: 'Caveat', cursive;
+            font-family: var(--font-title, 'Caveat', cursive);
             letter-spacing: 0.5px;
         }
         ::-webkit-scrollbar {
@@ -135,7 +135,7 @@
         }
     </style>
 </head>
-<body class="min-h-screen flex flex-col md:flex-row md:overflow-hidden" id="appBody" style="--bg-main: #0b0614; --bg-card: rgba(22, 13, 38, 0.85); --border-color: rgba(236, 72, 153, 0.15); --glow-color: rgba(236, 72, 153, 0.25); --gradient-main: linear-gradient(135deg, #ec4899 0%, #a855f7 100%);">
+<body class="min-h-screen flex flex-col md:flex-row md:overflow-hidden" id="appBody" style="--bg-main: #0b0614; --bg-card: rgba(22, 13, 38, 0.85); --border-color: rgba(236, 72, 153, 0.15); --glow-color: rgba(236, 72, 153, 0.25); --gradient-main: linear-gradient(135deg, #ec4899 0%, #a855f7 100%); --font-main: 'Inter', sans-serif; --font-title: 'Caveat', cursive;">
 
     <!-- Sidebar Navigation (Desktop/Tablet) -->
     <nav class="hidden md:flex sidebar-nav glass-panel z-40 space-y-4 px-4">
@@ -383,6 +383,99 @@
                         </div>
                         <i class="fa-solid fa-circle-check text-amber-400 text-xl opacity-0 theme-check-gold"></i>
                     </div>
+
+                    <div onclick="setThemeAccent('cyan')" id="theme-cyan" class="glass-panel p-4 rounded-2xl flex items-center justify-between cursor-pointer border border-purple-900/40 hover:bg-purple-950/40 transition">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-8 h-8 rounded-full bg-gradient-to-r from-cyan-400 to-blue-600 flex-shrink-0"></div>
+                            <div>
+                                <h4 class="font-semibold text-sm md:text-base text-white">Cyber Cyan</h4>
+                                <p class="text-xs text-purple-300 mt-1 md:hidden">Nuansa biru elektrik futuristik.</p>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-circle-check text-cyan-400 text-xl opacity-0 theme-check-cyan"></i>
+                    </div>
+
+                    <div onclick="setThemeAccent('crimson')" id="theme-crimson" class="glass-panel p-4 rounded-2xl flex items-center justify-between cursor-pointer border border-purple-900/40 hover:bg-purple-950/40 transition">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-8 h-8 rounded-full bg-gradient-to-r from-rose-500 to-red-700 flex-shrink-0"></div>
+                            <div>
+                                <h4 class="font-semibold text-sm md:text-base text-white">Crimson Velvet</h4>
+                                <p class="text-xs text-purple-300 mt-1 md:hidden">Nuansa merah delima yang berani.</p>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-circle-check text-rose-400 text-xl opacity-0 theme-check-crimson"></i>
+                    </div>
+
+                    <div onclick="setThemeAccent('aurora')" id="theme-aurora" class="glass-panel p-4 rounded-2xl flex items-center justify-between cursor-pointer border border-purple-900/40 hover:bg-purple-950/40 transition">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-8 h-8 rounded-full bg-gradient-to-r from-violet-500 to-fuchsia-500 flex-shrink-0"></div>
+                            <div>
+                                <h4 class="font-semibold text-sm md:text-base text-white">Aurora Violet</h4>
+                                <p class="text-xs text-purple-300 mt-1 md:hidden">Gradasi ungu aurora yang lembut.</p>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-circle-check text-violet-400 text-xl opacity-0 theme-check-aurora"></i>
+                    </div>
+                </div>
+
+                <div class="space-y-3">
+                    <h3 class="text-sm md:text-base font-semibold text-pink-300 uppercase tracking-wider italic">| Gaya Font</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-4">
+                        <div onclick="setFontStyle('inter')" id="font-inter" class="glass-panel p-4 rounded-2xl flex items-center justify-between cursor-pointer border border-pink-500/40 hover:bg-purple-950/40 transition">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-8 h-8 rounded-full bg-purple-950/80 border border-purple-700/40 flex items-center justify-center flex-shrink-0 font-bold text-sm" style="font-family: 'Inter', sans-serif;">Aa</div>
+                                <div>
+                                    <h4 class="font-semibold text-sm md:text-base text-white" style="font-family: 'Inter', sans-serif;">Inter Modern</h4>
+                                    <p class="text-xs text-purple-300 mt-1 md:hidden">Bersih & seimbang untuk semua layar.</p>
+                                </div>
+                            </div>
+                            <i class="fa-solid fa-circle-check text-pink-400 text-xl font-check-inter"></i>
+                        </div>
+
+                        <div onclick="setFontStyle('jakarta')" id="font-jakarta" class="glass-panel p-4 rounded-2xl flex items-center justify-between cursor-pointer border border-purple-900/40 hover:bg-purple-950/40 transition">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-8 h-8 rounded-full bg-purple-950/80 border border-purple-700/40 flex items-center justify-center flex-shrink-0 font-bold text-sm" style="font-family: 'Plus Jakarta Sans', sans-serif;">Aa</div>
+                                <div>
+                                    <h4 class="font-semibold text-sm md:text-base text-white" style="font-family: 'Plus Jakarta Sans', sans-serif;">Jakarta Sans</h4>
+                                    <p class="text-xs text-purple-300 mt-1 md:hidden">Tajam, rapi, dan enak dibaca.</p>
+                                </div>
+                            </div>
+                            <i class="fa-solid fa-circle-check text-pink-400 text-xl opacity-0 font-check-jakarta"></i>
+                        </div>
+
+                        <div onclick="setFontStyle('poppins')" id="font-poppins" class="glass-panel p-4 rounded-2xl flex items-center justify-between cursor-pointer border border-purple-900/40 hover:bg-purple-950/40 transition">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-8 h-8 rounded-full bg-purple-950/80 border border-purple-700/40 flex items-center justify-center flex-shrink-0 font-bold text-sm" style="font-family: 'Poppins', sans-serif;">Aa</div>
+                                <div>
+                                    <h4 class="font-semibold text-sm md:text-base text-white" style="font-family: 'Poppins', sans-serif;">Poppins Rounded</h4>
+                                    <p class="text-xs text-purple-300 mt-1 md:hidden">Sudut membulat yang ramah.</p>
+                                </div>
+                            </div>
+                            <i class="fa-solid fa-circle-check text-pink-400 text-xl opacity-0 font-check-poppins"></i>
+                        </div>
+
+                        <div onclick="setFontStyle('grotesk')" id="font-grotesk" class="glass-panel p-4 rounded-2xl flex items-center justify-between cursor-pointer border border-purple-900/40 hover:bg-purple-950/40 transition">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-8 h-8 rounded-full bg-purple-950/80 border border-purple-700/40 flex items-center justify-center flex-shrink-0 font-bold text-sm" style="font-family: 'Space Grotesk', sans-serif;">Aa</div>
+                                <div>
+                                    <h4 class="font-semibold text-sm md:text-base text-white" style="font-family: 'Space Grotesk', sans-serif;">Space Grotesk</h4>
+                                    <p class="text-xs text-purple-300 mt-1 md:hidden">Karakter tech & editorial.</p>
+                                </div>
+                            </div>
+                            <i class="fa-solid fa-circle-check text-pink-400 text-xl opacity-0 font-check-grotesk"></i>
+                        </div>
+
+                        <div onclick="setFontStyle('mono')" id="font-mono" class="glass-panel p-4 rounded-2xl flex items-center justify-between cursor-pointer border border-purple-900/40 hover:bg-purple-950/40 transition">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-8 h-8 rounded-full bg-purple-950/80 border border-purple-700/40 flex items-center justify-center flex-shrink-0 font-bold text-sm" style="font-family: 'JetBrains Mono', monospace;">Aa</div>
+                                <div>
+                                    <h4 class="font-semibold text-sm md:text-base text-white" style="font-family: 'JetBrains Mono', monospace;">JetBrains Mono</h4>
+                                    <p class="text-xs text-purple-300 mt-1 md:hidden">Gaya monospace ala studio.</p>
+                                </div>
+                            </div>
+                            <i class="fa-solid fa-circle-check text-pink-400 text-xl opacity-0 font-check-mono"></i>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4">
@@ -414,7 +507,7 @@
                                 <p class="flex justify-between"><span>Nama Aplikasi:</span> <strong class="text-white">NF Musik Player Pro</strong></p>
                                 <p class="flex justify-between"><span>Versi:</span> <strong class="text-white">4.1.0 (Web/Desktop/Mobile)</strong></p>
                                 <p class="flex justify-between"><span>Developer:</span> <strong class="text-white">Ferdian Ocktavianto</strong></p>
-                                <p class="flex justify-between"><span>Lisensi:</span> <strong class="text-white">Not Premium</strong></p>
+                                <p class="flex justify-between"><span>Lisensi:</span> <strong class="text-white">Premium</strong></p>
                             </div>
                         </div>
                     </div>
@@ -693,6 +786,11 @@
         };
 
         window.onload = function() {
+            const savedTheme = localStorage.getItem('nf_theme') || 'pink';
+            const savedFont = localStorage.getItem('nf_font') || 'inter';
+            setThemeAccent(savedTheme, true);
+            setFontStyle(savedFont, true);
+
             recalculatePlaylistCounts();
             renderSongs();
             renderPlaylists();
@@ -1504,41 +1602,123 @@
             audioElement.volume = val;
         }
 
-        function setThemeAccent(theme) {
+        const THEME_CONFIGS = {
+            pink: {
+                label: "Dark Neon",
+                bgMain: "#0b0614",
+                bgCard: "rgba(22, 13, 38, 0.85)",
+                borderColor: "rgba(236, 72, 153, 0.15)",
+                glowColor: "rgba(236, 72, 153, 0.25)",
+                gradientMain: "linear-gradient(135deg, #ec4899 0%, #a855f7 100%)",
+                gradientPlaylist: "linear-gradient(145deg, #d946ef 0%, #7c3aed 50%, #4c1d95 100%)"
+            },
+            emerald: {
+                label: "Emerald Forest",
+                bgMain: "#041511",
+                bgCard: "rgba(8, 30, 24, 0.85)",
+                borderColor: "rgba(16, 185, 129, 0.2)",
+                glowColor: "rgba(16, 185, 129, 0.3)",
+                gradientMain: "linear-gradient(135deg, #10b981 0%, #0d9488 100%)",
+                gradientPlaylist: "linear-gradient(145deg, #10b981 0%, #0f766e 50%, #064e3b 100%)"
+            },
+            gold: {
+                label: "Retro Gold",
+                bgMain: "#171207",
+                bgCard: "rgba(33, 25, 10, 0.85)",
+                borderColor: "rgba(245, 158, 11, 0.2)",
+                glowColor: "rgba(245, 158, 11, 0.3)",
+                gradientMain: "linear-gradient(135deg, #f59e0b 0%, #d97706 100%)",
+                gradientPlaylist: "linear-gradient(145deg, #fbbf24 0%, #b45309 50%, #451a03 100%)"
+            },
+            cyan: {
+                label: "Cyber Cyan",
+                bgMain: "#05101a",
+                bgCard: "rgba(10, 26, 42, 0.85)",
+                borderColor: "rgba(34, 211, 238, 0.2)",
+                glowColor: "rgba(34, 211, 238, 0.3)",
+                gradientMain: "linear-gradient(135deg, #22d3ee 0%, #2563eb 100%)",
+                gradientPlaylist: "linear-gradient(145deg, #06b6d4 0%, #1d4ed8 50%, #172554 100%)"
+            },
+            crimson: {
+                label: "Crimson Velvet",
+                bgMain: "#16060b",
+                bgCard: "rgba(36, 10, 19, 0.85)",
+                borderColor: "rgba(244, 63, 94, 0.2)",
+                glowColor: "rgba(244, 63, 94, 0.3)",
+                gradientMain: "linear-gradient(135deg, #f43f5e 0%, #be123c 100%)",
+                gradientPlaylist: "linear-gradient(145deg, #fb7185 0%, #9f1239 50%, #4c0519 100%)"
+            },
+            aurora: {
+                label: "Aurora Violet",
+                bgMain: "#0d071b",
+                bgCard: "rgba(26, 14, 54, 0.85)",
+                borderColor: "rgba(167, 139, 250, 0.22)",
+                glowColor: "rgba(192, 132, 252, 0.32)",
+                gradientMain: "linear-gradient(135deg, #8b5cf6 0%, #e879f9 100%)",
+                gradientPlaylist: "linear-gradient(145deg, #c084fc 0%, #6d28d9 50%, #2e1065 100%)"
+            }
+        };
+
+        function setThemeAccent(theme, silent = false) {
+            const cfg = THEME_CONFIGS[theme] || THEME_CONFIGS.pink;
             const body = document.getElementById('appBody');
             
-            ['pink', 'emerald', 'gold'].forEach(t => {
+            Object.keys(THEME_CONFIGS).forEach(t => {
                 const card = document.getElementById(`theme-${t}`);
+                if (!card) return;
                 const check = card.querySelector('.fa-circle-check');
                 if (t === theme) {
                     check.classList.remove('opacity-0');
+                    card.classList.remove('border-purple-900/40');
+                    card.classList.add('border-pink-500/40');
                 } else {
                     check.classList.add('opacity-0');
+                    card.classList.remove('border-pink-500/40');
+                    card.classList.add('border-purple-900/40');
                 }
             });
 
-            if (theme === 'pink') {
-                body.style.setProperty('--bg-main', '#0b0614');
-                body.style.setProperty('--bg-card', 'rgba(22, 13, 38, 0.85)');
-                body.style.setProperty('--border-color', 'rgba(236, 72, 153, 0.15)');
-                body.style.setProperty('--glow-color', 'rgba(236, 72, 153, 0.25)');
-                body.style.setProperty('--gradient-main', 'linear-gradient(135deg, #ec4899 0%, #a855f7 100%)');
-                showToast("Tema diubah ke: Dark Neon");
-            } else if (theme === 'emerald') {
-                body.style.setProperty('--bg-main', '#041511');
-                body.style.setProperty('--bg-card', 'rgba(8, 30, 24, 0.85)');
-                body.style.setProperty('--border-color', 'rgba(16, 185, 129, 0.2)');
-                body.style.setProperty('--glow-color', 'rgba(16, 185, 129, 0.3)');
-                body.style.setProperty('--gradient-main', 'linear-gradient(135deg, #10b981 0%, #0d9488 100%)');
-                showToast("Tema diubah ke: Emerald Forest");
-            } else if (theme === 'gold') {
-                body.style.setProperty('--bg-main', '#171207');
-                body.style.setProperty('--bg-card', 'rgba(33, 25, 10, 0.85)');
-                body.style.setProperty('--border-color', 'rgba(245, 158, 11, 0.2)');
-                body.style.setProperty('--glow-color', 'rgba(245, 158, 11, 0.3)');
-                body.style.setProperty('--gradient-main', 'linear-gradient(135deg, #f59e0b 0%, #d97706 100%)');
-                showToast("Tema diubah ke: Retro Gold");
-            }
+            body.style.setProperty('--bg-main', cfg.bgMain);
+            body.style.setProperty('--bg-card', cfg.bgCard);
+            body.style.setProperty('--border-color', cfg.borderColor);
+            body.style.setProperty('--glow-color', cfg.glowColor);
+            body.style.setProperty('--gradient-main', cfg.gradientMain);
+            body.style.setProperty('--gradient-playlist', cfg.gradientPlaylist);
+            localStorage.setItem('nf_theme', theme);
+            if (!silent) showToast(`Tema diubah ke: ${cfg.label}`);
+        }
+
+        const FONT_CONFIGS = {
+            inter: { label: "Inter Modern", main: "'Inter', sans-serif", title: "'Caveat', cursive" },
+            jakarta: { label: "Jakarta Sans", main: "'Plus Jakarta Sans', sans-serif", title: "'Plus Jakarta Sans', sans-serif" },
+            poppins: { label: "Poppins Rounded", main: "'Poppins', sans-serif", title: "'Poppins', sans-serif" },
+            grotesk: { label: "Space Grotesk", main: "'Space Grotesk', sans-serif", title: "'Space Grotesk', sans-serif" },
+            mono: { label: "JetBrains Mono", main: "'JetBrains Mono', monospace", title: "'JetBrains Mono', monospace" }
+        };
+
+        function setFontStyle(fontKey, silent = false) {
+            const cfg = FONT_CONFIGS[fontKey] || FONT_CONFIGS.inter;
+            const body = document.getElementById('appBody');
+
+            Object.keys(FONT_CONFIGS).forEach(k => {
+                const card = document.getElementById(`font-${k}`);
+                if (!card) return;
+                const check = card.querySelector('.fa-circle-check');
+                if (k === fontKey) {
+                    check.classList.remove('opacity-0');
+                    card.classList.remove('border-purple-900/40');
+                    card.classList.add('border-pink-500/40');
+                } else {
+                    check.classList.add('opacity-0');
+                    card.classList.remove('border-pink-500/40');
+                    card.classList.add('border-purple-900/40');
+                }
+            });
+
+            body.style.setProperty('--font-main', cfg.main);
+            body.style.setProperty('--font-title', cfg.title);
+            localStorage.setItem('nf_font', fontKey);
+            if (!silent) showToast(`Font diubah ke: ${cfg.label}`);
         }
 
         function openCreatePlaylistModal() { document.getElementById('playlistModal').classList.remove('hidden'); }
